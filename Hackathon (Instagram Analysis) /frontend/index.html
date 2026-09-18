@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Business Intelligence | AI Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Glow Accents -->
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand-badge">
+        <span class="pulse-dot"></span> Hackathon MVP
+      </div>
+      <h1 class="main-title">
+        <span class="gradient-text">Instagram</span> Business Intelligence
+      </h1>
+      <p class="subtitle">AI-powered business profile analysis & growth strategy engine</p>
+    </header>
+
+    <!-- Transparency Banner -->
+    <div class="prototype-notice">
+      <span class="notice-tag" id="mode-tag">LIVE SCRAPER MODE</span>
+      <span class="notice-text" id="mode-text">
+        Powered by <strong>Apify Instagram Public Scraper</strong> + <strong>Gemini AI</strong>. (Click Demo chips below for simulated offline scenarios).
+      </span>
+    </div>
+
+    <!-- Search / Input Section -->
+    <section class="search-card">
+      <form id="analyze-form" class="search-form">
+        <div class="input-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="profile-url" 
+            placeholder="Enter Public Instagram URL (e.g. https://instagram.com/mrbeast or https://instagram.com/nike)" 
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <span class="btn-text">Analyze Profile</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Quick Demo Profiles -->
+      <div class="quick-samples">
+        <span class="samples-label">⚡ Quick Demo Scenarios:</span>
+        <div id="samples-container" class="samples-chips">
+          <span class="loading-chip">Loading samples...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Error Alert Box -->
+    <div id="error-box" class="error-box hidden">
+      <div class="error-icon">⚠️</div>
+      <div class="error-message" id="error-message">An error occurred</div>
+      <button class="error-dismiss" id="error-dismiss">&times;</button>
+    </div>
+
+    <!-- Loading State Section -->
+    <div id="loading-section" class="loading-section hidden">
+      <div class="loader-spinner"></div>
+      <h3 class="loading-title">Extracting Real Instagram Profile...</h3>
+      <p class="loading-subtitle" id="loading-step">Contacting Apify Public Scraper...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <main id="results-section" class="results-section hidden">
+      
+      <!-- Source Status Info Strip -->
+      <div class="dataset-info-strip">
+        <div class="strip-left">
+          <span class="strip-badge" id="res-data-source-badge">⚡ Real Public Scraper (Apify)</span>
+          <span class="strip-meta" id="res-target-url">Target: https://instagram.com</span>
+        </div>
+        <span class="strip-note" id="res-source-note">Real Instagram Profile & Captions</span>
+      </div>
+
+      <!-- Profile Header Banner -->
+      <div class="card profile-banner-card">
+        <div class="profile-header">
+          <div class="profile-avatar-container">
+            <img id="res-avatar-img" class="profile-avatar-img hidden" alt="Profile Picture" />
+            <div class="profile-avatar" id="res-avatar">IG</div>
+          </div>
+          <div class="profile-main-info">
+            <div class="name-badge-row">
+              <h2 id="res-business-name" class="res-business-name">Business Name</h2>
+              <span id="res-verified-badge" class="verified-badge hidden">✓ Verified</span>
+              <span id="res-source-badge" class="source-badge badge-gemini">Gemini AI</span>
+            </div>
+            <p id="res-username" class="res-username">@username</p>
+            <div class="badge-group">
+              <span class="category-pill" id="res-category">Category</span>
+              <span class="business-pill hidden" id="res-business-pill">Business Account</span>
+              <a href="#" target="_blank" rel="noopener noreferrer" class="website-pill hidden" id="res-website">🔗 Website</a>
+            </div>
+          </div>
+        </div>
+
+        <p id="res-bio" class="res-bio">Business bio description goes here.</p>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-label">Followers</span>
+            <span class="metric-value" id="res-followers">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Following</span>
+            <span class="metric-value" id="res-following">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Total Posts</span>
+            <span class="metric-value" id="res-posts">0</span>
+          </div>
+          <div class="metric-item score-metric">
+            <span class="metric-label">Business Score</span>
+            <div class="score-display">
+              <span class="metric-value score-number" id="res-score">0</span>
+              <span class="score-max">/100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Posts Section (if available) -->
+      <div class="card hidden" id="res-recent-posts-card">
+        <div class="card-header">
+          <div class="card-icon-badge">📸</div>
+          <h3>Recent Post Captions & Engagement</h3>
+        </div>
+        <div class="recent-posts-grid" id="res-recent-posts"></div>
+      </div>
+
+      <!-- Score & Rationale Card -->
+      <div class="card score-card">
+        <div class="card-header">
+          <div class="card-icon-badge">📊</div>
+          <h3>Business Performance & Health</h3>
+        </div>
+        <div class="score-bar-container">
+          <div class="score-bar-bg">
+            <div class="score-bar-fill" id="res-score-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <p class="score-explanation" id="res-score-explanation">Score explanation will be displayed here.</p>
+      </div>
+
+      <!-- Grid: Services, Content Themes, Target Audience -->
+      <div class="insights-grid">
+        <!-- Services -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon-badge">🛍️</div>
+            <h3>Core Offerings & Services</h3>
+          </div>
+          <div class="tags-container" id="res-services"></div>
+        </div>
+
+        <!-- Content Themes -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon-badge">🎬</div>
+            <h3>Content Pillars & Themes</h3>
+          </div>
+          <div class="tags-container" id="res-content-themes"></div>
+        </div>
+      </div>
+
+      <!-- Target Audience -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon-badge">🎯</div>
+          <h3>Target Audience & Ideal Client Persona</h3>
+        </div>
+        <ul class="styled-list" id="res-target-audience"></ul>
+      </div>
+
+      <!-- Strategic Key Insights -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon-badge">💡</div>
+          <h3>AI Strategic Observations</h3>
+        </div>
+        <ul class="styled-list insights-list" id="res-insights"></ul>
+      </div>
+
+      <!-- Actionable Growth Recommendations -->
+      <div class="card highlight-card">
+        <div class="card-header">
+          <div class="card-icon-badge">🚀</div>
+          <h3>Actionable Growth & Marketing Recommendations</h3>
+        </div>
+        <ul class="styled-list recommendations-list" id="res-recommendations"></ul>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built for 2-Hour Hackathon • Connected to FastAPI Backend on <code>http://127.0.0.1:8000</code></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
